@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FleetTracker",
+    "name": "Fleet Tracker",
     "slug": "FleetTracker",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,21 +10,49 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1a73e8"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fleetpanda.tracker",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Fleet Tracker needs your location to track deliveries and provide navigation.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Fleet Tracker needs background location access to track your vehicle during deliveries.",
+        "NSLocationAlwaysUsageDescription": "Fleet Tracker needs background location access to track your vehicle during deliveries.",
+        "UIBackgroundModes": ["location", "fetch"]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1a73e8"
       },
+      "package": "com.fleetpanda.tracker",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ],
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Fleet Tracker needs your location to track deliveries.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-secure-store"
+      ]
+    ]
   }
 }
